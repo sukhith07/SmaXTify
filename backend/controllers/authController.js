@@ -285,74 +285,74 @@ const sendOTP = async (req, res) => {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        from: process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev",
+        from: process.env.RESEND_FROM_EMAIL || "SmaXTify@resend.dev",
         to: [user.email],
         subject: "SmaXTify Password Reset OTP",
         html: `
-          <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:25px;color:#333;background-color:#ffffff;border:1px solid #e5e7eb;border-radius:12px;">
+  <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:25px;color:#333;background-color:#ffffff;border:1px solid #e5e7eb;border-radius:12px;">
 
-  <h2 style="color:#2563eb;text-align:center;margin-bottom:5px;">
-    SmaXTify
-  </h2>
+    <h2 style="color:#2563eb;text-align:center;margin-bottom:5px;">
+      SmaXTify
+    </h2>
 
-  <p style="text-align:center;color:#6b7280;font-size:13px;margin-top:0;">
-    SMART EXPENSE TRACKER
-  </p>
-
-  <hr style="border:none;border-top:1px solid #e5e7eb;margin:20px 0;">
-
-  <h3 style="color:#111827;">Password Reset Request</h3>
-
-  <p>Hello <b>${userName}</b>,</p>
-
-  <p>
-    We received a request to reset the password for your
-    SmaXTify account. To continue, please use the verification
-    code below.
-  </p>
-
-  <div style="text-align:center;margin:30px 0;padding:20px;background-color:#eff6ff;border-radius:10px;">
-    <p style="margin:0 0 12px;color:#374151;font-size:14px;">
-      Your verification code
+    <p style="text-align:center;color:#6b7280;font-size:13px;margin-top:0;">
+      SMART EXPENSE TRACKER
     </p>
 
-    <h1 style="letter-spacing:8px;color:#2563eb;margin:0;font-size:32px;">
-      ${otp}
-    </h1>
+    <hr style="border:none;border-top:1px solid #e5e7eb;margin:20px 0;">
+
+    <h3 style="color:#111827;">Password Reset Request</h3>
+
+    <p>Hello <b>${user.name || "there"}</b>,</p>
+
+    <p>
+      We received a request to reset the password for your
+      SmaXTify account. To continue, please use the verification
+      code below.
+    </p>
+
+    <div style="text-align:center;margin:30px 0;padding:20px;background-color:#eff6ff;border-radius:10px;">
+      <p style="margin:0 0 12px;color:#374151;font-size:14px;">
+        Your verification code
+      </p>
+
+      <h1 style="letter-spacing:8px;color:#2563eb;margin:0;font-size:32px;">
+        ${otp}
+      </h1>
+    </div>
+
+    <p style="color:#dc2626;font-weight:bold;">
+      This verification code expires in 5 minutes.
+    </p>
+
+    <h4 style="color:#111827;">Important Security Information</h4>
+
+    <ul style="color:#4b5563;line-height:1.8;padding-left:20px;">
+      <li>Never share this verification code with anyone.</li>
+      <li>SmaXTify will never ask you to disclose your OTP or password.</li>
+      <li>Only enter this code on the official SmaXTify password reset page.</li>
+      <li>If the code expires, request a new one.</li>
+    </ul>
+
+    <p style="color:#4b5563;line-height:1.7;">
+      If you did not request a password reset, you can safely ignore
+      this email. Your password will remain unchanged.
+    </p>
+
+    <hr style="border:none;border-top:1px solid #e5e7eb;margin:25px 0;">
+
+    <p style="font-size:13px;color:#6b7280;text-align:center;">
+      Thank you for using <b>SmaXTify</b>.
+      <br>
+      Spend smarter | Save better.
+    </p>
+
+    <p style="font-size:11px;color:#9ca3af;text-align:center;">
+      This is an automated security email. Please do not reply to this message.
+    </p>
+
   </div>
-
-  <p style="color:#dc2626;font-weight:bold;">
-    This verification code expires in 5 minutes.
-  </p>
-
-  <h4 style="color:#111827;">Important Security Information</h4>
-
-  <ul style="color:#4b5563;line-height:1.8;padding-left:20px;">
-    <li>Never share this verification code with anyone.</li>
-    <li>SmaXTify will never ask you to disclose your OTP or password.</li>
-    <li>Only enter this code on the official SmaXTify password reset page.</li>
-    <li>If the code expires, request a new one.</li>
-  </ul>
-
-  <p style="color:#4b5563;line-height:1.7;">
-    If you did not request a password reset, you can safely ignore
-    this email. Your password will remain unchanged.
-  </p>
-
-  <hr style="border:none;border-top:1px solid #e5e7eb;margin:25px 0;">
-
-  <p style="font-size:13px;color:#6b7280;text-align:center;">
-    Thank you for using <b>SmaXTify</b>.
-    <br>
-    Spend smarter | Save better.
-  </p>
-
-  <p style="font-size:11px;color:#9ca3af;text-align:center;">
-    This is an automated security email. Please do not reply to this message.
-  </p>
-
-</div>
-        `
+`
       })
     });
 
