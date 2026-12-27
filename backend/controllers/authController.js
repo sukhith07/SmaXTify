@@ -285,7 +285,7 @@ const sendOTP = async (req, res) => {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        from: process.env.RESEND_FROM_EMAIL || "SmaXTify@resend.dev",
+        from: process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev",
         to: [user.email],
         subject: "SmaXTify Password Reset OTP",
         html: `
@@ -345,8 +345,6 @@ const sendOTP = async (req, res) => {
     Thank you for using <b>SmaXTify</b>.
     <br>
     Spend smarter | Save better.
-    <br>
-    aria-label="Track, Plan, Save, Grow"
   </p>
 
   <p style="font-size:11px;color:#9ca3af;text-align:center;">
