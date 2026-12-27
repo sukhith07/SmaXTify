@@ -285,7 +285,7 @@ const sendOTP = async (req, res) => {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        from: process.env.RESEND_FROM_EMAIL || "SmaXTify@resend.dev",
+        from: process.env.RESEND_FROM_EMAIL || "SmaXTify <onboarding@resend.dev>",
         to: [user.email],
         subject: "SmaXTify Password Reset OTP",
         html: `
